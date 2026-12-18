@@ -1,7 +1,19 @@
 //! Ready-to-register components built on the bundled integrations.
-#[cfg(feature = "embeddings")]
-pub mod embeddings;
+#[cfg(feature = "ml")]
+pub mod clustering;
 #[cfg(feature = "data")]
 pub mod data;
+#[cfg(feature = "embeddings")]
+pub mod embeddings;
+#[cfg(feature = "local-llm")]
+pub mod local_llm;
+#[cfg(feature = "mcp")]
+pub mod mcp_server;
+#[cfg(feature = "onnx")]
+pub mod onnx;
+#[cfg(feature = "agents")]
+pub mod rig_agent;
+#[cfg(feature = "speech")]
+pub mod speech;
 #[cfg(feature = "vision")]
 pub mod vision;

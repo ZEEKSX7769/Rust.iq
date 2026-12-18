@@ -1,10 +1,13 @@
-use axum::{routing::{get, post}, Json, Router};
-use serde_json::{json, Value};
+use axum::{
+    Json, Router,
+    routing::{get, post},
+};
+use serde_json::{Value, json};
 use std::net::SocketAddr;
 use tower_http::trace::TraceLayer;
 
-use crate::core;
 use crate::chat::chat;
+use crate::core;
 
 async fn health() -> Json<Value> {
     Json(json!({"name": "Rust.iq", "status": "ready", "version": env!("CARGO_PKG_VERSION")}))
@@ -15,7 +18,9 @@ async fn capabilities() -> Json<Value> {
 }
 
 async fn root() -> Json<Value> {
-    Json(json!({"name":"Rust.iq", "description":"Modular AI engineering workbench", "endpoints":["/health", "/v1/capabilities"]}))
+    Json(
+        json!({"name":"Rust.iq", "description":"Modular AI engineering workbench", "endpoints":["/health", "/v1/capabilities"]}),
+    )
 }
 
 pub async fn serve(address: &str) -> anyhow::Result<()> {
@@ -31,4 +36,3 @@ pub async fn serve(address: &str) -> anyhow::Result<()> {
     axum::serve(listener, app).await?;
     Ok(())
 }
-

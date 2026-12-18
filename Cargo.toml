@@ -18,10 +18,10 @@ default = ["api"]
 api = ["dep:axum", "dep:tokio", "dep:tower-http", "dep:tracing-subscriber", "dep:reqwest"]
 onnx = ["dep:ort"]
 data = ["dep:polars"]
-ml = ["dep:linfa"]
-agents = ["dep:rig-core"]
-local-llm = ["dep:mistralrs"]
-mcp = ["dep:rmcp"]
+ml = ["dep:linfa", "dep:linfa-clustering", "dep:ndarray"]
+agents = ["dep:rig-core", "dep:rig-agent"]
+local-llm = ["dep:mistralrs", "dep:toktrie_hf_tokenizers"]
+mcp = ["dep:rmcp", "dep:schemars", "dep:base64"]
 embeddings = ["dep:fastembed"]
 speech = ["dep:whisper-rs"]
 vision = ["dep:image", "dep:imageproc"]
@@ -41,8 +41,14 @@ ort = { version = "2.0.0-rc.15", optional = true }
 polars = { version = "0.55", default-features = false, features = ["fmt", "csv", "lazy"], optional = true }
 linfa = { version = "0.9", optional = true }
 rig-core = { version = "0.47", optional = true }
-mistralrs = { version = "0.7", optional = true }
+rig-agent = { version = "0.47", default-features = false, optional = true }
+linfa-clustering = { version = "0.9", optional = true }
+ndarray = { version = "0.16", optional = true }
+mistralrs = { version = "0.8.1", optional = true }
+toktrie_hf_tokenizers = { version = "=1.2.0", optional = true }
 rmcp = { version = "3.16", optional = true }
+schemars = { version = "1", optional = true }
+base64 = { version = "0.22", optional = true }
 fastembed = { version = "8", optional = true }
 whisper-rs = { version = "0.15", optional = true }
 image = { version = "0.25", optional = true }

@@ -8,4 +8,3 @@ async fn main() -> anyhow::Result<()> {
     println!("Rust.iq library ready; enable the `api` feature to start HTTP service at {address}");
     Ok(())
 }
-
