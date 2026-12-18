@@ -3,6 +3,7 @@
 pub mod core;
 pub mod engine;
 pub mod integrations;
+pub mod components;
 #[cfg(feature = "api")]
 pub mod api;
 #[cfg(feature = "api")]

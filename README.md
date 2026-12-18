@@ -50,3 +50,13 @@ The library facade, common request/response types, component registry, capabilit
 ## License
 
 Apache-2.0
+
+## Built-in components
+
+`Engine` can dispatch to components registered by the application. The crate currently provides ready-to-register components for:
+
+- `FastEmbedComponent`: text to embedding vector (`embeddings` feature).
+- `CsvProfileComponent`: CSV bytes to Polars row/column metadata (`data` feature).
+- `ContrastImageComponent`: encoded image bytes to contrast-stretched grayscale PNG (`vision` feature).
+
+The other bundled crates are available from the single crate namespace and capability map. Their full task-specific components are not yet implemented; model loading, provider credentials, and native runtimes also remain explicit configuration responsibilities.
