@@ -1,66 +1,52 @@
 # Rust.iq
 
-**One Rust-native workbench for AI engineering.** Rust.iq is a modular foundation that brings model inference, data preparation, classical ML, agents, retrieval, MCP tools, speech, vision, and HTTP serving behind one capability-oriented project.
+Rust.iq is a single Rust library facade for a collection of AI engineering crates. Add one dependency, enable the integrations you need with Cargo features, and compose your own adapters through the shared `Engine` interface.
 
-## Included integrations
+## Use it as one library
 
-| Capability | Rust crate | Cargo feature |
-| --- | --- | --- |
-| ONNX Runtime | `ort` | `onnx` |
-| DataFrames | `polars` | `data` |
-| Classical ML | `linfa` | `ml` |
-| LLM agents and providers | `rig-core` (Rig) | `agents` |
-| Local LLM inference | `mistralrs` (mistral.rs) | `local-llm` |
-| Model Context Protocol | `rmcp` | `mcp` |
-| Embeddings and reranking | `fastembed` (fastembed-rs) | `embeddings` |
-| Speech recognition | `whisper-rs` | `speech` |
-| HTTP service | `axum` (Axum) | `api` |
-| Image processing | `image`, `imageproc` | `vision` |
+```toml
+[dependencies]
+rust-iq = { git = "https://github.com/ZEEKSX7769/Rust.iq", features = ["agents", "embeddings", "data"] }
+```
 
-Heavy inference and data crates are optional Cargo features so the base service stays easier to compile and deploy. Select only the integrations needed by your target machine; `all` enables everything and can require native libraries, model runtimes, and substantial build resources.
+```rust
+use rust_iq::{Component, ComponentKind, Engine, Request, Response, Value};
+// Implement Component for your integration, register it with Engine,
+// then dispatch normalized requests through Engine::execute.
+```
 
-## Run the API
+The crate re-exports the selected integrations under `rust_iq::integrations`: `ort`, `polars`, `linfa`, `rig`, `mistral`, `rmcp`, `fastembed`, `whisper`, `axum`, `image`, and `imageproc`.
+
+## Cargo features
+
+| Feature | Included crates |
+| --- | --- |
+| `onnx` | `ort` |
+| `data` | `polars` |
+| `ml` | `linfa` |
+| `agents` | `rig-core` |
+| `local-llm` | `mistralrs` |
+| `mcp` | `rmcp` |
+| `embeddings` | `fastembed` |
+| `speech` | `whisper-rs` |
+| `api` | `axum` HTTP service |
+| `vision` | `image`, `imageproc` |
+| `all` | every integration above |
+
+Heavy native runtimes remain optional so a consumer can use the same library without compiling every model runtime. Enable only features supported by the target device.
+
+## Run the built-in API
 
 ```sh
 cargo run
 ```
 
-The service listens on `127.0.0.1:8787`. Set `RUSTIQ_ADDR=0.0.0.0:8787` to expose it on the local network.
+The API listens on `127.0.0.1:8787`. Set `RUSTIQ_ADDR=0.0.0.0:8787` to expose it on your local network. `POST /v1/chat` uses an OpenAI-compatible provider configured with `RUSTIQ_API_KEY`, `RUSTIQ_API_BASE`, and `RUSTIQ_MODEL`.
 
-```sh
-curl http://127.0.0.1:8787/health
-curl http://127.0.0.1:8787/v1/capabilities
-```
+## Integration status
 
-## Chat with a model
-
-`POST /v1/chat` calls any OpenAI-compatible chat API. Configure `RUSTIQ_API_KEY`, optionally set `RUSTIQ_API_BASE` (defaults to OpenAI's `/v1` API) and `RUSTIQ_MODEL` (defaults to `gpt-4.1-mini`), then send:
-
-```sh
-curl -X POST http://127.0.0.1:8787/v1/chat \
-  -H 'content-type: application/json' \
-  -d '{"prompt":"Explain Rust ownership in one sentence","system":"Be concise"}'
-```
-
-Without a key the endpoint returns `503` with a setup hint. Provider credentials are read from the environment and are never stored in the repository.
-
-## Enable integrations
-
-```sh
-cargo run --features 'agents,embeddings,data'
-cargo run --features 'local-llm,vision,speech'
-cargo run --features all
-```
-
-## Architecture
-
-The API layer exposes a stable service boundary. `core` owns capability discovery and shared types. The chat endpoint makes a real request to an OpenAI-compatible provider; `RUSTIQ_API_BASE` can point to a local model server. The other library integrations are feature-gated adapters to add as deployments need them. Models remain user-selected and are not downloaded implicitly by the service.
-
-## Current status
-
-The Axum health, capability, and configurable chat endpoints are implemented. The Cargo feature map provides optional dependencies for all requested libraries; MCP tools, data workflows, audio transcription, local model loading, and image pipelines remain to be implemented.
+The library facade, common request/response types, component registry, capability discovery, and Axum chat API are implemented. Integrations are exposed as optional crate re-exports; each crate still needs a `Component` adapter to provide an end-to-end workflow through the shared dispatcher. Enabling all features can require native libraries, model runtimes, and substantial build resources.
 
 ## License
 
 Apache-2.0
-

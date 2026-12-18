@@ -5,6 +5,14 @@ edition = "2024"
 description = "A modular AI engineering workbench in Rust"
 license = "Apache-2.0"
 
+[lib]
+name = "rust_iq"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rust-iq"
+path = "src/main.rs"
+
 [features]
 default = ["api"]
 api = ["dep:axum", "dep:tokio", "dep:tower-http", "dep:tracing-subscriber", "dep:reqwest"]
@@ -23,6 +31,7 @@ all = ["api", "onnx", "data", "ml", "agents", "local-llm", "mcp", "embeddings", 
 anyhow = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+thiserror = "2"
 axum = { version = "0.8", optional = true }
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal"], optional = true }
 tower-http = { version = "0.6", features = ["trace", "cors"], optional = true }
